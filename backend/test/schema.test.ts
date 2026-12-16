@@ -48,6 +48,14 @@ test('Phase 1 schema provisions identities, enforces constraints, and scopes RLS
     await db.query(`insert into public.time_entries(id,user_id,shift_id,clock_in) values
       ('30000000-0000-4000-8000-000000000001',$1,$3,'2026-12-16 08:00Z'),
       ('30000000-0000-4000-8000-000000000002',$2,$4,'2026-12-16 08:00Z')`, [alice, bob, shiftA, shiftB])
+    await db.exec(`insert into public.breaks(time_entry_id,start_at,end_at)
+      select id, clock_in + interval '1 hour', clock_in + interval '90 minutes' from public.time_entries`)
+    await assert.rejects(db.query('update public.shifts set planned_end = planned_start'), { code: '23514' })
+    await assert.rejects(db.query("update public.time_entries set clock_out = clock_in - interval '1 second'"), { code: '23514' })
+    await assert.rejects(db.query("update public.breaks set end_at = start_at - interval '1 second'"), { code: '23514' })
+    await db.exec('set role anon')
+    await assert.rejects(db.query('select * from public.profiles'), { code: '42501' })
+    await db.exec('reset role')
 
     await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${alice}',false);
       select set_config('request.jwt.claims','{"sub":"${alice}","app_metadata":{"app_role":"employee"}}',false);`)
@@ -55,6 +63,9 @@ test('Phase 1 schema provisions identities, enforces constraints, and scopes RLS
     assert.deepEqual(own.rows.map(row => row.id), [alice])
     const ownEntries = await db.query<{ user_id: string }>('select user_id from public.time_entries order by user_id')
     assert.deepEqual(ownEntries.rows.map(row => row.user_id), [alice])
+    assert.deepEqual((await db.query('select id from public.shifts')).rows, [{ id: shiftA }])
+    assert.deepEqual((await db.query('select time_entry_id from public.breaks')).rows,
+      [{ time_entry_id: '30000000-0000-4000-8000-000000000001' }])
     await assert.rejects(db.query(`update public.profiles set role='admin' where id='${alice}'`), { code: '42501' })
     await assert.rejects(db.query(`delete from public.shifts where id='${shiftA}'`), { code: '42501' })
     await assert.rejects(db.query(`insert into public.time_entries(user_id,shift_id) values ($1,$2)`, [alice, shiftA]), { code: '42501' })

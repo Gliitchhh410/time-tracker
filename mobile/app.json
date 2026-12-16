@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Time Tracker",
+    "slug": "time-tracker-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-secure-store", "expo-notifications"],
+    "ios": { "supportsTablet": true },
+    "android": { "package": "com.timetracker.mobile" },
+    "web": { "bundler": "metro" }
+  }
+}
