@@ -1,0 +1,216 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 150px;
+  padding: 0 12px;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  z-index: 2;
+}
+.brand {
+  height: 106px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.brand img {
+  width: 28px;
+  height: 40px;
+  object-fit: contain;
+}
+.nav-caption {
+  display: none;
+}
+.sidebar > button,
+.nav-bottom > button {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-weight: 520;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  gap: 6px;
+  padding-inline: 8px;
+  color: var(--ink);
+}
+.sidebar > button svg {
+  display: none;
+}
+.sidebar > button[aria-current] {
+  color: var(--accent);
+  background: transparent;
+  box-shadow: inset 2px 0 var(--accent);
+  border-radius: 0;
+}
+.nav-bottom {
+  margin-top: auto;
+  padding-bottom: 12px;
+}
+.nav-bottom > button {
+  font-size: 14px;
+}
+.account {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding: 17px 8px 7px;
+  display: flex;
+  align-items: center;
+  font-weight: 550;
+  font-size: 13px;
+  gap: 6px;
+  padding-inline: 0;
+}
+.account small {
+  display: block;
+  color: var(--muted);
+  text-transform: capitalize;
+  font-weight: 450;
+  font-size: 13px;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  background: #e4dbd1;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.avatar::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #97877d;
+  left: 11px;
+  top: 5px;
+}
+.avatar::after {
+  content: '';
+  position: absolute;
+  width: 21px;
+  height: 14px;
+  border-radius: 12px 12px 5px 5px;
+  background: #97877d;
+  left: 6px;
+  bottom: 2px;
+}
+.dark .avatar {
+  background: #423832;
+}
+.workspace {
+  margin-left: 150px;
+  min-width: 0;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  padding: 0;
+  margin-inline: 32px;
+  height: 52px;
+  border-color: var(--ink);
+  color: var(--muted);
+  font-size: 14px;
+}
+/* Only the desktop header sticks over scrolling rows. */
+@media (width > 1000px) {
+  html.page-scrolled .top {
+    backdrop-filter: blur(12px);
+  }
+}
+.top .crumb {
+  color: var(--line);
+}
+.top .push,
+.push {
+  margin-left: auto;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  width: 36px;
+  height: 36px;
+}
+.menu-toggle {
+  margin-left: -8px;
+}
+.content {
+  max-width: 1500px;
+  padding: 24px 32px 60px;
+}
+.page-title {
+  gap: 20px;
+  border-bottom: 4px double var(--ink);
+  padding-bottom: 18px;
+  margin-bottom: 23px;
+}
+.page-title h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.06;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  margin: 0 0 8px;
+}
+.page-title p,
+.quiet {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.page-title > button {
+  margin-bottom: 3px;
+}
+.compact .sidebar {
+  width: 76px;
+  padding: 0 10px;
+}
+.compact .brand {
+  padding: 0 12px;
+}
+.compact .nav-caption,
+.compact .sidebar > button:not([aria-current]),
+.compact .sidebar > button[aria-current],
+.compact .nav-bottom > button {
+  font-size: 0;
+  justify-content: center;
+  padding: 0;
+}
+.compact .sidebar > button svg,
+.compact .nav-bottom svg {
+  width: 20px;
+  height: 20px;
+}
+.compact .account {
+  justify-content: center;
+}
+.compact .account div {
+  display: none;
+}
+.compact .workspace {
+  margin-left: 76px;
+}
+
+.dark .brand img {
+  filter: invert(95%) sepia(10%);
+}
+.sidebar > button {
+  font-size: 16px;
+  min-height: 49px;
+}
+.workspace .page-title {
+  align-items: center;
+}

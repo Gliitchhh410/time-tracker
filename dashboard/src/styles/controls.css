@@ -1,0 +1,104 @@
+.primary,
+.secondary,
+.danger {
+  min-height: 42px;
+  padding: 0 16px !important;
+  border-radius: 5px !important;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 570;
+}
+.primary {
+  background: var(--action) !important;
+  color: var(--action-text) !important;
+}
+.primary:hover {
+  background: #69101f !important;
+  color: white !important;
+}
+.primary:active {
+  background: #500e19 !important;
+}
+.secondary {
+  border: 1px solid var(--line) !important;
+  color: var(--ink);
+}
+.danger {
+  border: 1px solid #a83b3b !important;
+  color: #a83b3b;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 20px;
+  flex-wrap: wrap;
+}
+.filters input,
+.filters select,
+.login input,
+.dialog input,
+.dialog select,
+.dialog textarea {
+  min-height: 40px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 8px 11px;
+}
+.find {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-width: min(100%, 270px);
+  background: var(--paper);
+  color: var(--muted);
+}
+.find input {
+  border: 0;
+  outline: none;
+  box-shadow: none !important;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+}
+.find svg {
+  width: 16px;
+}
+.link {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+  padding: 7px 9px;
+  border-radius: 4px;
+}
+.range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  min-height: 40px;
+  padding: 0 5px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.range input {
+  border: 0;
+  min-height: 34px;
+}
+.double-rule {
+  border-top: 3px double var(--line);
+  margin: 13px 0 10px;
+}
+.app .link {
+  color: var(--accent);
+}

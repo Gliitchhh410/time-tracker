@@ -1,0 +1,90 @@
+@media (max-width: 1000px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    height: 62px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  .sidebar .brand {
+    height: auto;
+    padding: 0 8px;
+    flex: none;
+  }
+  .sidebar > button,
+  .sidebar .nav-bottom > * {
+    flex: none;
+    width: auto;
+    font-size: 14px;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .sidebar > button[aria-current] {
+    box-shadow: inset 0 -2px var(--accent);
+  }
+  .nav-bottom {
+    display: flex;
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+  .nav-bottom .account {
+    display: none;
+  }
+  .nav-bottom button svg {
+    display: none;
+  }
+  .workspace {
+    margin: 0;
+  }
+  .top {
+    position: static;
+    margin-inline: 20px;
+  }
+  .content {
+    padding-inline: 20px;
+  }
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview-aside {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 600px) {
+  .sidebar {
+    padding-inline: 4px;
+  }
+  .content {
+    padding: 20px 14px;
+  }
+  .page-title {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .register {
+    overflow-x: auto;
+  }
+  .register-columns,
+  .roster {
+    min-width: 470px;
+  }
+  .report-metrics {
+    grid-template-columns: 1fr;
+  }
+  .dialog {
+    padding: 22px 16px;
+  }
+  .dialog-actions {
+    flex-wrap: wrap;
+  }
+  .auth-panel {
+    padding: 25px 22px 26px;
+  }
+}

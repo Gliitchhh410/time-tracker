@@ -1,0 +1,127 @@
+:root {
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #281b17;
+  background: #fcf8f1;
+  font-weight: 450;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+.app {
+  --bg: #fcf8f1;
+  --paper: #fcf8f1;
+  --side: #f0e9df;
+  --ink: #281b17;
+  --muted: #75675f;
+  --line: #d7cbc0;
+  --accent: #831b2a;
+  --soft: #f4e7e2;
+  --action: #801829;
+  --action-text: #fff9f1;
+  --wall-grid: rgb(129 64 44 / 8.5%);
+  --wall-burgundy: color-mix(in srgb, #831b2a 9%, transparent);
+  --wall-amber: color-mix(in srgb, #c7833d 10%, transparent);
+  isolation: isolate;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 62% at 0% 0%, var(--wall-burgundy), transparent),
+    radial-gradient(ellipse 65% 58% at 100% 100%, var(--wall-amber), transparent);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.48;
+}
+/* Fade the grid independently of the warm color washes behind the content. */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--wall-grid) 1px, transparent 1px),
+    linear-gradient(var(--wall-grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image:
+    radial-gradient(ellipse 62% 58% at 0% 0%, black 4%, rgb(0 0 0 / 42%) 52%, transparent 100%),
+    radial-gradient(ellipse 55% 54% at 100% 100%, black, rgb(0 0 0 / 32%) 55%, transparent 100%);
+}
+.app.dark {
+  --bg: #211d1a;
+  --paper: #211d1a;
+  --side: #191613;
+  --ink: #faf1e6;
+  --muted: #c0afa2;
+  --line: #50453f;
+  --accent: #eea69e;
+  --soft: #3e2a28;
+  --action: #801829;
+  --action-text: #fff9f1;
+  --wall-grid: rgb(255 218 188 / 7%);
+  --wall-burgundy: color-mix(in srgb, #a53a45 16%, transparent);
+  --wall-amber: color-mix(in srgb, #bd792f 13%, transparent);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app.api {
+    --bg: #211d1a;
+    --paper: #211d1a;
+    --side: #191613;
+    --ink: #faf1e6;
+    --muted: #c0afa2;
+    --line: #50453f;
+    --accent: #eea69e;
+    --soft: #3e2a28;
+    --wall-grid: rgb(255 218 188 / 7%);
+    --wall-burgundy: color-mix(in srgb, #a53a45 16%, transparent);
+    --wall-amber: color-mix(in srgb, #bd792f 13%, transparent);
+    color-scheme: dark;
+  }
+}
+.app :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.app button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    opacity 0.14s;
+}
+.app button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.app button:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.app button:active {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.app svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+  flex: none;
+}
+.app button:focus-visible,
+.app a:focus-visible,
+.app input:focus-visible,
+.app select:focus-visible,
+.app textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

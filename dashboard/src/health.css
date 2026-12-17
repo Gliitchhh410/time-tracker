@@ -1,0 +1,12 @@
+.api {
+  display: grid;
+  place-items: center;
+}
+.api section {
+  padding: 32px;
+  width: min(420px, 94vw);
+  overflow-wrap: anywhere;
+}
+.api button {
+  margin-top: 24px;
+}
