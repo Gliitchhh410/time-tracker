@@ -4,12 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "push:worker": "node --env-file-if-exists=.env --import tsx src/push/worker.ts",
     "dev": "node --env-file-if-exists=.env --import tsx --watch src/server.ts",
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/src/server.js",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "contracts": "tsx src/openapi.ts"
+    "contracts": "tsx src/openapi.ts",
+    "seed": "node --env-file-if-exists=.env --import tsx src/seed.ts",
+    "lint": "oxlint --deny-warnings src test",
+    "format:check": "prettier --check src test",
+    "format": "prettier --write src test"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
@@ -20,6 +25,8 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^22.20.8",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   }

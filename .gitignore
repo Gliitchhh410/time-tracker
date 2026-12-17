@@ -13,9 +13,14 @@ coverage/
 *.p12
 *.mobileprovision
 google-services.json
+*firebase-adminsdk*.json
 GoogleService-Info.plist
 credentials.json
 supabase/.temp/
 supabase/.branches/
 .DS_Store
 Thumbs.db
+
+# Personal notes and planning
+/.private/
+/TIME_TRACKER_PLAN.md
