@@ -2,12 +2,29 @@
   "expo": {
     "name": "Time Tracker",
     "slug": "time-tracker-mobile",
+    "scheme": "timetracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-secure-store", "expo-notifications"],
-    "ios": { "supportsTablet": true },
-    "android": { "package": "com.timetracker.mobile" },
-    "web": { "bundler": "metro" }
+    "plugins": [
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-font"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.timetracker.mobile"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4084f15a-560a-419f-a3be-7c6371efcb24"
+      }
+    },
+    "owner": "ahmedmounir410"
   }
 }

@@ -1,0 +1,51 @@
+import { StyleSheet } from 'react-native'
+
+export const clockStyles = StyleSheet.create({
+  root: { flexGrow: 1, paddingHorizontal: 21 },
+  mast: {
+    height: 52,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    gap: 8,
+  },
+  date: { alignItems: 'center', paddingVertical: 15, borderBottomWidth: 0, marginBottom: 15 },
+  person: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+    paddingBottom: 15,
+    borderBottomWidth: 1,
+  },
+  portrait: {
+    overflow: 'hidden',
+    height: 76,
+    width: 76,
+    borderRadius: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  detail: { fontFamily: 'Geist_400Regular', fontSize: 15, marginTop: 4 },
+  net: { alignItems: 'center', paddingVertical: 15, borderBottomWidth: 1 },
+  event: {
+    minHeight: 35,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    position: 'relative',
+    paddingLeft: 27,
+  },
+  dot: {
+    position: 'absolute',
+    top: 6,
+    left: 4,
+    width: 8,
+    height: 8,
+    borderRadius: 5,
+    borderWidth: 1,
+    zIndex: 2,
+  },
+  stem: { position: 'absolute', left: 7.5, top: 14, bottom: -6, width: 1 },
+  controls: { paddingBottom: 14, gap: 8 },
+  confirm: { gap: 8, padding: 12, borderWidth: 1, borderColor: '#D7CBC0' },
+})
